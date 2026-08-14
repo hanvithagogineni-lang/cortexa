@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cortexa Enterprise | Inline Distributed Cognitive Fabric</title>
+    <meta name="description" content="Cortexa is an inline AI governance and intelligence harness for enterprise applications, agents, agentic systems, chatbots, and AI-enabled workflows." />
+    <meta property="og:image" content="./03-CORTEXA-I-logo.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="./03-CORTEXA-I-logo.png">
+</head>
+  <body>
+    <script>
+(function () {
+  function removeBoltBadge() {
+    document.querySelector('script[src*="bolt.new/badge.js"]')?.remove();
+    for (const el of document.body.children) {
+      if (el instanceof HTMLDivElement && el.shadowRoot?.querySelector(".badge")) {
+        el.remove();
+      }
+    }
+  }
+  removeBoltBadge();
+  new MutationObserver(removeBoltBadge).observe(document.body, { childList: true });
+})();
+</script>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
